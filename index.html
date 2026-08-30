@@ -1397,8 +1397,9 @@
 
             <!-- Background video: head tracks the cursor. 0s = left, mid = front, end = right -->
             <div class="aria-stage">
-              <video id="ariaHeroVideo" muted playsinline preload="auto" aria-hidden="true">
-                <source src="images/hero-scrub.mp4" type="video/mp4" />
+              <video id="ariaHeroVideo" muted playsinline preload="auto" poster="images/hero-scrub-poster.jpg"
+                aria-hidden="true">
+                <source src="images/hero-scrub-safari.mp4" type="video/mp4" />
               </video>
             </div>
 
@@ -1486,6 +1487,12 @@
                   aria-label="YouTube"
                   class="w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 hover:border hover:text-[#0052D9] text-gray-600 transition-all">
                   <i class="ri-youtube-fill ri-lg"></i>
+                </a>
+                <!-- Facebook -->
+                <a href="https://www.facebook.com/entreprenote" target="_blank" rel="noopener noreferrer"
+                  aria-label="YouTube"
+                  class="w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 hover:border hover:text-[#0052D9] text-gray-600 transition-all">
+                  <i class="ri-facebook-fill ri-lg"></i>
                 </a>
               </div>
 
@@ -1612,11 +1619,14 @@
     var EASE = 0.18;       // 0 = frozen, 1 = instant snap
     var EDGE_PAD = 0.06;   // outer 6% counts as fully left / fully right
 
-    video.addEventListener('loadedmetadata', function () {
+    function initializeVideo() {
+      if (ready || !Number.isFinite(video.duration) || video.duration <= 0) return;
       ready = true;
       current = target = video.duration / 2;
       safeSeek(current);
-    });
+    }
+
+    video.addEventListener('loadedmetadata', initializeVideo);
 
     function safeSeek(t) {
       if (!ready || seeking) return;
@@ -1625,6 +1635,10 @@
       seeking = true;
       try { video.currentTime = t; } catch (e) { seeking = false; }
     }
+
+    // Cached media can finish loading before this script runs, especially in Safari.
+    if (video.readyState >= 1) initializeVideo();
+    else video.load();
 
     video.addEventListener('seeked', function () { seeking = false; });
 
