@@ -413,6 +413,135 @@
         animation: none !important;
       }
     }
+
+    /* ARIA HERO */
+    #aria-hero {
+      --aria-heading: 'HelveticaNowDisplay-Medium', 'Helvetica Neue', Arial, sans-serif;
+      --aria-body: 'HelveticaNowDisplayW01-Rg', 'Helvetica Neue', Arial, sans-serif;
+      --aria-blue: #0052D9;
+      font-family: var(--aria-body);
+      background: #fff;
+    }
+
+    #aria-hero .aria-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: center;
+      gap: 2rem;
+      width: 100%;
+      max-width: 80rem;
+      min-height: 0;
+      margin-inline: auto;
+      padding-top: 2.5rem;
+    }
+
+    #aria-hero .aria-content {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    #aria-hero .aria-type {
+      font-size: clamp(20px, 3.2vw, 34px);
+      line-height: 1.3;
+      font-weight: 400;
+      color: #000;
+      min-height: 2.6em;
+    }
+
+    #aria-hero .aria-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.05em;
+      background: var(--aria-blue);
+      vertical-align: middle;
+      margin-left: 3px;
+      animation: aria-blink 1s step-end infinite;
+    }
+
+    @keyframes aria-blink {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0;
+      }
+    }
+
+    #aria-hero .aria-pills {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity .4s ease, transform .4s ease;
+    }
+
+    #aria-hero .aria-pills.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #aria-hero .aria-pill {
+      white-space: nowrap;
+      padding-top: .4em;
+      padding-bottom: .4em;
+      margin: 0 .35em .5em 0;
+    }
+
+    /* Video keeps its 16:9 ratio — nothing is cropped. Its white
+     background blends into the section's white background. */
+    #aria-hero .aria-stage {
+      position: relative;
+      grid-column: 1;
+      grid-row: 2;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      pointer-events: none;
+    }
+
+    #aria-hero .aria-stage video {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+    }
+
+    @media (min-width: 768px) {
+      #aria-hero .aria-inner {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+        padding-top: 0;
+      }
+
+      #aria-hero .aria-content {
+        grid-column: 1;
+        grid-row: 1;
+      }
+
+      #aria-hero .aria-stage {
+        grid-column: 1;
+        grid-row: 1;
+        width: 56%;
+        justify-self: end;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #aria-hero .aria-cursor {
+        animation: none;
+      }
+
+      #aria-hero .aria-pills {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+
+    /* ARIA HERO ends */
   </style>
 
 </head>
@@ -1260,6 +1389,64 @@
             </div>
           </div>
         </section>
+
+
+        <!-- ARIA CHARLIE -->
+        <section id="aria-hero" class="relative w-full overflow-hidden border-t-2 border-black px-6">
+          <div class="aria-inner">
+
+            <!-- Background video: head tracks the cursor. 0s = left, mid = front, end = right -->
+            <div class="aria-stage">
+              <video id="ariaHeroVideo" muted playsinline preload="auto" aria-hidden="true">
+                <source src="images/hero-scrub.mp4" type="video/mp4" />
+              </video>
+            </div>
+
+            <div class="aria-content relative z-10 w-full max-w-lg">
+
+              <!-- Typewriter line -->
+              <p class="aria-type mb-6 sm:mb-7">
+                <span id="ariaTypeText"></span><span id="ariaCursor" class="aria-cursor"></span>
+              </p>
+
+              <!-- Action pills -->
+              <div id="ariaPills" class="aria-pills flex flex-wrap">
+                <!-- <a href="https://app.entreprenote.com/" target="_blank" rel="noopener noreferrer"
+                  class="aria-pill inline-flex items-center justify-center bg-white text-black border border-black/15 rounded-full text-[13px] sm:text-[15px] px-4 sm:px-5 hover:bg-black hover:text-white hover:border-black transition-colors duration-200">
+                  Pitch us an idea
+                </a>
+                <a href="https://catalyst.entreprenote.com/" target="_blank" rel="noopener noreferrer"
+                  class="aria-pill inline-flex items-center justify-center bg-white text-black border border-black/15 rounded-full text-[13px] sm:text-[15px] px-4 sm:px-5 hover:bg-black hover:text-white hover:border-black transition-colors duration-200">
+                  Come work here
+                </a>
+                <a href="https://forms.gle/tNuReTGmSbRGmPKCA" target="_blank" rel="noopener noreferrer"
+                  class="aria-pill inline-flex items-center justify-center bg-white text-black border border-black/15 rounded-full text-[13px] sm:text-[15px] px-4 sm:px-5 hover:bg-black hover:text-white hover:border-black transition-colors duration-200">
+                  Send a brief hello
+                </a>
+                <a href="#about"
+                  class="aria-pill inline-flex items-center justify-center bg-white text-black border border-black/15 rounded-full text-[13px] sm:text-[15px] px-4 sm:px-5 hover:bg-black hover:text-white hover:border-black transition-colors duration-200">
+                  See how we operate
+                </a> -->
+
+                <button type="button" id="ariaCopyBtn" data-email="hello@entreprenote.com"
+                  class="aria-pill group inline-flex items-center justify-center gap-2 sm:gap-3 bg-transparent rounded-full text-[13px] sm:text-[15px] px-4 sm:px-5 border transition-colors duration-200"
+                  style="color:#0052D9; border-color:#DFE0E2;"
+                  onmouseover="this.style.background='#0052D9';this.style.color='#fff';"
+                  onmouseout="this.style.background='transparent';this.style.color='#0052D9';">
+                  <span><span class="text-[#5E646F] transition-colors duration-200 group-hover:text-white">Ask any
+                      questions you might have:</span> <span
+                      class="underline underline-offset-2">hello@entreprenote.com</span></span>
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"
+                    aria-hidden="true">
+                    <rect x="3.2" y="3.2" width="7.3" height="7.3" rx="1.2" />
+                    <path d="M8.3 1.5H2.7A1.2 1.2 0 0 0 1.5 2.7v5.6" />
+                  </svg>
+                  <span id="ariaCopyState" class="sr-only">Copy email address</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
       <!-- Footer Section -->
       <footer class="bg-white border-t border-gray-200 w-full">
@@ -1408,5 +1595,118 @@
   </script> -->
 
 </body>
+
+<!-- ARIA SCRIPT -->
+<script>
+  (function () {
+    var section = document.getElementById('aria-hero');
+    if (!section) return;
+
+    /* ---------- 1. Head follows the cursor ----------
+       Cursor at the section's left edge -> time 0        (looking left)
+       Cursor at the centre              -> duration / 2  (looking front)
+       Cursor at the right edge          -> duration      (looking right)
+       Mouse leaves the section          -> eases back to centre          */
+    var video = document.getElementById('ariaHeroVideo');
+    var ready = false, seeking = false, raf = null;
+    var current = 0, target = 0;
+    var EASE = 0.18;       // 0 = frozen, 1 = instant snap
+    var EDGE_PAD = 0.06;   // outer 6% counts as fully left / fully right
+
+    video.addEventListener('loadedmetadata', function () {
+      ready = true;
+      current = target = video.duration / 2;
+      safeSeek(current);
+    });
+
+    function safeSeek(t) {
+      if (!ready || seeking) return;
+      t = Math.max(0, Math.min(video.duration - 0.05, t));
+      if (Math.abs(video.currentTime - t) < 0.015) return;
+      seeking = true;
+      try { video.currentTime = t; } catch (e) { seeking = false; }
+    }
+
+    video.addEventListener('seeked', function () { seeking = false; });
+
+    function loop() {
+      if (!ready) { raf = null; return; }
+      current += (target - current) * EASE;
+      safeSeek(current);
+      if (Math.abs(target - current) > 0.01) {
+        raf = requestAnimationFrame(loop);
+      } else {
+        current = target;
+        raf = null;
+      }
+    }
+    function tick() { if (raf === null) raf = requestAnimationFrame(loop); }
+
+    function setFromX(clientX) {
+      if (!ready || !video.duration) return;
+      var r = section.getBoundingClientRect();
+      var p = (clientX - r.left) / r.width;        // 0 .. 1 across the section
+      p = (p - EDGE_PAD) / (1 - EDGE_PAD * 2);     // stretch so the edges are reachable
+      p = Math.max(0, Math.min(1, p));
+      target = p * video.duration;
+      tick();
+    }
+
+    section.addEventListener('mousemove', function (e) { setFromX(e.clientX); }, { passive: true });
+    section.addEventListener('touchmove', function (e) {
+      if (e.touches && e.touches[0]) setFromX(e.touches[0].clientX);
+    }, { passive: true });
+    section.addEventListener('mouseleave', function () {
+      if (!ready) return;
+      target = video.duration / 2;                 // back to looking front
+      tick();
+    });
+
+    /* ---------- 2. Typewriter ---------- */
+    var TEXT = "Thank you for checking our website and for your interest in entreprenote.";
+    var SPEED = 38, START_DELAY = 600;
+    var out = document.getElementById('ariaTypeText');
+    var cursor = document.getElementById('ariaCursor');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (reduce) {
+      out.textContent = TEXT;
+      cursor.style.display = 'none';
+    } else {
+      setTimeout(function () {
+        var i = 0;
+        var id = setInterval(function () {
+          i++;
+          out.textContent = TEXT.slice(0, i);
+          if (i >= TEXT.length) { clearInterval(id); cursor.style.display = 'none'; }
+        }, SPEED);
+      }, START_DELAY);
+    }
+
+    /* ---------- 3. Pills fade in after 400ms ---------- */
+    setTimeout(function () {
+      document.getElementById('ariaPills').classList.add('is-visible');
+    }, 400);
+
+    /* ---------- 4. Copy email ---------- */
+    var copyBtn = document.getElementById('ariaCopyBtn');
+    copyBtn.addEventListener('click', function () {
+      var email = copyBtn.getAttribute('data-email');
+      var label = document.getElementById('ariaCopyState');
+      var done = function () {
+        label.textContent = 'Email copied';
+        setTimeout(function () { label.textContent = 'Copy email address'; }, 1500);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(done).catch(function () { });
+      } else {
+        var t = document.createElement('textarea');
+        t.value = email; document.body.appendChild(t); t.select();
+        try { document.execCommand('copy'); done(); } catch (e) { }
+        document.body.removeChild(t);
+      }
+    });
+  })();
+</script>
 
 </html>
