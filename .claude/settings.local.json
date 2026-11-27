@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "Bash(sips -g pixelWidth -g pixelHeight \"/Users/chaudhrytalha/Documents/Projects/Entreprenote/entreprenote_public/images/featured@2x.jpg\" /Users/chaudhrytalha/Documents/Projects/Entreprenote/entreprenote_public/images/featured_entpn_app.png)"
+    ]
+  }
+}

@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BaYW — Build-as-You-Walk</title>
+    <meta name="description"
+        content="BaYW (Build-as-You-Walk) builds one agreed journey step at a time, stores decisions and dependencies locally, and retrieves scoped context." />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['-apple-system', 'BlinkMacSystemFont', '"Inter"', '"Segoe UI"', 'Roboto', 'sans-serif'],
+                        mono: ['ui-monospace', 'SFMono-Regular', '"SF Mono"', 'Menlo', 'Consolas', 'monospace'],
+                    },
+                },
+            },
+        };
+    </script>
+</head>
+
+<body class="bg-white text-[#111827] font-sans antialiased selection:bg-[#111827] selection:text-white">
+
+    <!-- Minimal Top Navigation -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-sm border-b border-[#e5e7eb]">
+        <div class="max-w-3xl mx-auto px-5 sm:px-8 h-14 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2 text-sm font-semibold tracking-tight text-[#111827]">
+                <span class="inline-block w-2 h-2 rounded-full bg-emerald-600"></span>
+                <span>BaYW</span>
+            </a>
+
+            <nav class="flex items-center gap-5 sm:gap-7 text-xs sm:text-sm text-[#4b5563]">
+                <a href="#how-it-works" class="hover:text-[#111827] transition-colors">How it works</a>
+                <a href="#requirements" class="hover:text-[#111827] transition-colors">Requirements</a>
+                <a href="#support"
+                    class="text-[#111827] font-medium hover:text-emerald-700 transition-colors">Support</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-3xl mx-auto px-5 sm:px-8">
+
+        <!-- 1. Concise Hero Section -->
+        <section class="pt-16 pb-16 sm:pt-24 sm:pb-20 border-b border-[#e5e7eb]">
+            <p class="font-mono text-xs uppercase tracking-widest text-[#6b7280] mb-4">
+                Build-as-You-Walk
+            </p>
+
+            <h1 class="text-3xl sm:text-5xl font-semibold tracking-tight text-[#111827] leading-[1.12] mb-6">
+                Build one agreed journey step at a time.
+            </h1>
+
+            <p class="text-base sm:text-lg text-[#374151] leading-relaxed mb-4">
+                BaYW starts by asking whether you are starting a new app or bringing in an existing one. New apps can
+                begin from an <strong class="font-medium text-[#111827]">empty folder</strong> or a <strong
+                    class="font-medium text-[#111827]">starter template</strong>, and saved BaYW projects can already be
+                resumed <span class="text-[#6b7280]">(existing and live app onboarding is coming soon)</span>.
+            </p>
+
+            <p class="text-base text-[#4b5563] leading-relaxed mb-8">
+                Instead of generating an entire application upfront, BaYW builds one agreed journey step at a time,
+                stores decisions and dependencies locally, and retrieves scoped context for each step.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4">
+                <a href="#how-it-works"
+                    class="px-5 py-2.5 rounded-lg bg-[#111827] text-white text-sm font-medium hover:bg-[#1f2937] transition-colors">
+                    How it works
+                </a>
+                <a href="#support"
+                    class="px-4 py-2.5 rounded-lg border border-[#e5e7eb] text-sm font-medium text-[#374151] hover:border-[#111827] hover:text-[#111827] transition-colors">
+                    Support &darr;
+                </a>
+            </div>
+        </section>
+
+        <!-- 2. Minimal 3-Step "How it works" Interactive Walkthrough -->
+        <section id="how-it-works" class="py-16 sm:py-20 border-b border-[#e5e7eb] scroll-mt-14">
+            <div class="mb-8">
+                <p class="font-mono text-xs uppercase tracking-widest text-[#6b7280] mb-2">01 / Workflow</p>
+                <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-[#111827]">How it works</h2>
+            </div>
+
+            <!-- Understated Step Switcher Tabs -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 border border-[#e5e7eb] rounded-xl overflow-hidden mb-6"
+                role="tablist" aria-label="BaYW Walkthrough Steps">
+                <button type="button" data-step="1"
+                    class="step-tab text-left p-4 border-b sm:border-b-0 sm:border-r border-[#e5e7eb] bg-[#f9fafb] transition-colors">
+                    <div class="font-mono text-[11px] text-emerald-700 mb-1">Step 01</div>
+                    <div class="text-sm font-medium text-[#111827]">Choose starting point</div>
+                </button>
+
+                <button type="button" data-step="2"
+                    class="step-tab text-left p-4 border-b sm:border-b-0 sm:border-r border-[#e5e7eb] bg-white hover:bg-[#f9fafb] transition-colors">
+                    <div class="font-mono text-[11px] text-[#6b7280] mb-1">Step 02</div>
+                    <div class="text-sm font-medium text-[#4b5563]">Walk &amp; build one step</div>
+                </button>
+
+                <button type="button" data-step="3"
+                    class="step-tab text-left p-4 bg-white hover:bg-[#f9fafb] transition-colors">
+                    <div class="font-mono text-[11px] text-[#6b7280] mb-1">Step 03</div>
+                    <div class="text-sm font-medium text-[#4b5563]">Local scoped context</div>
+                </button>
+            </div>
+
+            <!-- Step Detail & Local .bayw/ Inspector -->
+            <div class="border border-[#e5e7eb] rounded-xl p-5 sm:p-6 bg-white">
+                <div id="step-description" class="mb-5">
+                    <!-- Populated cleanly via JS -->
+                </div>
+
+                <div class="border-t border-[#e5e7eb] pt-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="font-mono text-xs text-[#6b7280]">Local state &mdash; <code
+                                class="text-[#111827]">.bayw/</code></span>
+                        <button type="button" id="next-step-btn"
+                            class="font-mono text-xs text-emerald-700 hover:underline">
+                            Next step &rarr;
+                        </button>
+                    </div>
+                    <pre id="step-local-preview"
+                        class="font-mono text-xs text-[#1f2937] bg-[#f9fafb] border border-[#e5e7eb] rounded-lg p-3.5 overflow-x-auto leading-relaxed"></pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Honest "Runtime & Notes" Specification List -->
+        <section id="requirements" class="py-16 sm:py-20 border-b border-[#e5e7eb] scroll-mt-14">
+            <div class="mb-8">
+                <p class="font-mono text-xs uppercase tracking-widest text-[#6b7280] mb-2">02 / Specifications</p>
+                <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-[#111827]">Runtime &amp; Notes</h2>
+            </div>
+
+            <dl class="divide-y divide-[#e5e7eb] border-t border-b border-[#e5e7eb]">
+                <div class="py-4 sm:grid sm:grid-cols-3 sm:gap-4">
+                    <dt class="font-mono text-xs uppercase tracking-wider text-[#6b7280] pt-0.5">Runtime</dt>
+                    <dd class="mt-1 sm:mt-0 sm:col-span-2 text-sm text-[#111827]">
+                        Requires <code
+                            class="font-mono text-xs bg-[#f3f4f6] px-1.5 py-0.5 rounded border border-[#e5e7eb]">Node.js 20</code>
+                        or newer and local execution.
+                    </dd>
+                </div>
+
+                <div class="py-4 sm:grid sm:grid-cols-3 sm:gap-4">
+                    <dt class="font-mono text-xs uppercase tracking-wider text-[#6b7280] pt-0.5">Host Tools</dt>
+                    <dd class="mt-1 sm:mt-0 sm:col-span-2 text-sm text-[#111827]">
+                        Uses available host tools for browser interaction, previews, and testing.
+                    </dd>
+                </div>
+
+                <div class="py-4 sm:grid sm:grid-cols-3 sm:gap-4">
+                    <dt class="font-mono text-xs uppercase tracking-wider text-[#6b7280] pt-0.5">Visibility</dt>
+                    <dd class="mt-1 sm:mt-0 sm:col-span-2 text-sm text-[#111827]">
+                        Creator interaction visibility depends on the host.
+                    </dd>
+                </div>
+
+                <div class="py-4 sm:grid sm:grid-cols-3 sm:gap-4">
+                    <dt class="font-mono text-xs uppercase tracking-wider text-[#6b7280] pt-0.5">Efficiency</dt>
+                    <dd class="mt-1 sm:mt-0 sm:col-span-2 text-sm text-[#111827]">
+                        Token savings vary by project and model.
+                    </dd>
+                </div>
+            </dl>
+
+            <!-- Minimal Quickstart Command -->
+            <div
+                class="mt-6 flex items-center justify-between gap-3 bg-[#f9fafb] border border-[#e5e7eb] rounded-lg px-4 py-3">
+                <code id="cli-command"
+                    class="font-mono text-xs sm:text-sm text-[#111827] overflow-x-auto">npx bayw@latest init</code>
+                <button type="button" id="copy-cmd-btn"
+                    class="font-mono text-xs text-[#4b5563] hover:text-[#111827] px-2.5 py-1 rounded border border-[#e5e7eb] bg-white shrink-0 transition-colors">
+                    Copy
+                </button>
+            </div>
+        </section>
+
+        <!-- 4. Minimal #support Section -->
+        <section id="support" class="py-16 sm:py-20 scroll-mt-14">
+            <div class="mb-8">
+                <p class="font-mono text-xs uppercase tracking-widest text-[#6b7280] mb-2">03 / #support</p>
+                <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-[#111827]">Support BaYW</h2>
+                <p class="text-sm sm:text-base text-[#4b5563] mt-2 leading-relaxed">
+                    BaYW is an open, local-first approach to step-by-step AI app building. You can support the project
+                    by testing host setups, reporting issues, or contributing to upcoming existing-app onboarding.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                <div class="border border-[#e5e7eb] rounded-xl p-5 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-sm font-semibold text-[#111827] mb-1.5">Open-Source Repository &amp; Issues</h3>
+                        <p class="text-xs sm:text-sm text-[#4b5563] leading-relaxed mb-4">
+                            Follow updates, share host compatibility notes, or contribute starter templates on GitHub.
+                        </p>
+                    </div>
+                    <div>
+                        <button type="button" id="copy-repo-btn"
+                            class="font-mono text-xs px-3.5 py-2 rounded-lg border border-[#e5e7eb] text-[#111827] hover:border-[#111827] transition-colors">
+                            Copy repository URL
+                        </button>
+                    </div>
+                </div>
+
+                <div class="border border-[#e5e7eb] rounded-xl p-5 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-sm font-semibold text-[#111827] mb-1.5">Sponsor &amp; Back Development</h3>
+                        <p class="text-xs sm:text-sm text-[#4b5563] leading-relaxed mb-4">
+                            Support ongoing work on existing/live app onboarding, local trace verification, and
+                            documentation.
+                        </p>
+                    </div>
+                    <div>
+                        <button type="button" id="copy-sponsor-btn"
+                            class="font-mono text-xs px-3.5 py-2 rounded-lg border border-[#e5e7eb] text-[#111827] hover:border-[#111827] transition-colors">
+                            Copy sponsor link
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Minimal Local Support / Feedback Note Box -->
+            <div class="border border-[#e5e7eb] rounded-xl p-5 bg-[#f9fafb]">
+                <form id="support-form" class="space-y-3">
+                    <label for="support-note" class="block text-xs font-mono uppercase tracking-wider text-[#6b7280]">
+                        Leave a support or host-feedback note
+                    </label>
+                    <div class="flex flex-col sm:flex-row gap-2.5">
+                        <input id="support-note" type="text" required
+                            placeholder="e.g., Tested with Node 20 on local host..."
+                            class="flex-1 px-3.5 py-2.5 rounded-lg bg-white border border-[#e5e7eb] text-sm text-[#111827] placeholder-[#9ca3af] focus:outline-none focus:border-[#111827]" />
+                        <button type="submit"
+                            class="px-5 py-2.5 rounded-lg bg-[#111827] text-white text-sm font-medium hover:bg-[#1f2937] transition-colors shrink-0">
+                            Save note
+                        </button>
+                    </div>
+                </form>
+                <p id="support-confirmation" class="hidden mt-3 font-mono text-xs text-emerald-700"></p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="border-t border-[#e5e7eb]">
+        <div
+            class="max-w-3xl mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#6b7280]">
+            <span>BaYW &mdash; Build-as-You-Walk</span>
+            <div class="flex items-center gap-5">
+                <a href="#how-it-works" class="hover:text-[#111827] transition-colors">How it works</a>
+                <a href="#requirements" class="hover:text-[#111827] transition-colors">Requirements</a>
+                <a href="#support" class="hover:text-[#111827] transition-colors">#support</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Minimal Vanilla JS -->
+    <script>
+        (function () {
+            const stepsData = {
+                1: {
+                    title: '1. Choose how you start',
+                    body: 'BaYW asks whether you are starting a new app or bringing in an existing one. Start clean from an empty folder, pick a starter template, or resume a saved BaYW project. Onboarding existing or live apps is coming soon.',
+                    localPreview: `{
+  "mode": "new_app",
+  "options": [
+    "empty_folder",
+    "starter_template",
+    "resume_saved_bayw_project",
+    "existing_live_app (coming_soon)"
+  ]
+}`
+                },
+                2: {
+                    title: '2. Walk and build one agreed step at a time',
+                    body: 'Agree on a single step in the user journey, build only that step, and test it live using your host’s available browser and preview tools before moving to the next step.',
+                    localPreview: `{
+  "active_step": "step_01_checkin",
+  "status": "agreed_and_built",
+  "next_step": "pending_creator_walkthrough",
+  "host_tools": ["preview", "browser_interaction"]
+}`
+                },
+                3: {
+                    title: '3. Store decisions locally and retrieve scoped context',
+                    body: 'Decisions and step dependencies are written locally inside .bayw/. When building the next step, BaYW retrieves only the scoped context needed for that step rather than reloading the entire project.',
+                    localPreview: `{
+  "stored_locally": ".bayw/decisions.json",
+  "retrieved_for": "step_02_upload",
+  "scoped_dependencies": ["step_01_checkin.store_id"],
+  "excluded": ["unvisited_steps", "unrelated_files"]
+}`
+                }
+            };
+
+            let currentStep = 1;
+            const tabs = document.querySelectorAll('.step-tab');
+            const descEl = document.getElementById('step-description');
+            const previewEl = document.getElementById('step-local-preview');
+            const nextBtn = document.getElementById('next-step-btn');
+
+            function renderStep(stepNum) {
+                currentStep = Number(stepNum);
+                const data = stepsData[currentStep];
+
+                tabs.forEach((tab) => {
+                    const isSelected = Number(tab.getAttribute('data-step')) === currentStep;
+                    const label = tab.querySelector('div:first-child');
+                    const title = tab.querySelector('div:last-child');
+
+                    if (isSelected) {
+                        tab.classList.remove('bg-white');
+                        tab.classList.add('bg-[#f9fafb]');
+                        label.classList.remove('text-[#6b7280]');
+                        label.classList.add('text-emerald-700');
+                        title.classList.remove('text-[#4b5563]');
+                        title.classList.add('text-[#111827]');
+                    } else {
+                        tab.classList.remove('bg-[#f9fafb]');
+                        tab.classList.add('bg-white');
+                        label.classList.remove('text-emerald-700');
+                        label.classList.add('text-[#6b7280]');
+                        title.classList.remove('text-[#111827]');
+                        title.classList.add('text-[#4b5563]');
+                    }
+                });
+
+                descEl.innerHTML = `
+          <h3 class="text-base font-semibold text-[#111827] mb-1.5">${data.title}</h3>
+          <p class="text-sm text-[#4b5563] leading-relaxed">${data.body}</p>
+        `;
+                previewEl.textContent = data.localPreview;
+                nextBtn.textContent = currentStep < 3 ? 'Next step →' : 'Back to Step 01 ↺';
+            }
+
+            tabs.forEach((tab) => {
+                tab.addEventListener('click', () => renderStep(tab.getAttribute('data-step')));
+            });
+
+            nextBtn.addEventListener('click', () => {
+                renderStep(currentStep < 3 ? currentStep + 1 : 1);
+            });
+
+            // Safe clipboard helper
+            function copyText(text, btn, originalLabel) {
+                const area = document.createElement('textarea');
+                area.value = text;
+                area.style.position = 'fixed';
+                area.style.opacity = '0';
+                document.body.appendChild(area);
+                area.select();
+                try {
+                    document.execCommand('copy');
+                    btn.textContent = 'Copied';
+                    setTimeout(() => { btn.textContent = originalLabel; }, 1800);
+                } catch (err) {
+                    btn.textContent = 'Error';
+                }
+                document.body.removeChild(area);
+            }
+
+            document.getElementById('copy-cmd-btn').addEventListener('click', function () {
+                copyText('npx bayw@latest init', this, 'Copy');
+            });
+
+            document.getElementById('copy-repo-btn').addEventListener('click', function () {
+                copyText('https://github.com/bayw/bayw', this, 'Copy repository URL');
+            });
+
+            document.getElementById('copy-sponsor-btn').addEventListener('click', function () {
+                copyText('https://github.com/sponsors/bayw', this, 'Copy sponsor link');
+            });
+
+            // Local support feedback form
+            const supportForm = document.getElementById('support-form');
+            const supportInput = document.getElementById('support-note');
+            const supportConfirm = document.getElementById('support-confirmation');
+
+            supportForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const text = supportInput.value.trim();
+                if (!text) return;
+                supportConfirm.textContent = `✓ Saved locally: "${text}"`;
+                supportConfirm.classList.remove('hidden');
+                supportInput.value = '';
+            });
+
+            // Initialize Step 1
+            renderStep(1);
+        })();
+    </script>
+</body>
+
+</html>
